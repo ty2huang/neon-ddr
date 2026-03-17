@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon DDR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="screen-start" class="screen active">
+            <h1 class="glitch" data-text="NEON DANCE">NEON DANCE</h1>
+            <p class="subtitle">SYNTHWAVE REVOLUTION</p>
+            
+            <div class="menu-options">
+                <button class="menu-btn" data-players="1">1 PLAYER</button>
+                <button class="menu-btn" data-players="2">2 PLAYERS</button>
+            </div>
+        </div>
+
+        <!-- Configuration Screen -->
+        <div id="screen-config" class="screen">
+            <h2 class="section-title">CONFIGURE CONTROLS</h2>
+            
+            <div id="config-players-container">
+                <!-- Player 1 Config -->
+                <div class="player-config" id="config-p1">
+                    <h3>PLAYER 1</h3>
+                    <div class="key-bind-group">
+                        <label>DIFFICULTY:</label>
+                        <select class="diff-select" data-player="1">
+                            <option value="easy">EASY</option>
+                            <option value="normal" selected>NORMAL</option>
+                            <option value="hard">HARD</option>
+                        </select>
+                    </div>
+                    <div class="key-bind-group">
+                        <label>LEFT:</label>
+                        <button class="key-bind-btn" data-player="1" data-action="left">A</button>
+                    </div>
+                    <div class="key-bind-group">
+                        <label>DOWN:</label>
+                        <button class="key-bind-btn" data-player="1" data-action="down">S</button>
+                    </div>
+                    <div class="key-bind-group">
+                        <label>UP:</label>
+                        <button class="key-bind-btn" data-player="1" data-action="up">W</button>
+                    </div>
+                    <div class="key-bind-group">
+                        <label>RIGHT:</label>
+                        <button class="key-bind-btn" data-player="1" data-action="right">D</button>
+                    </div>
+                </div>
+
+                <!-- Player 2 Config (hidden by default) -->
+                <div class="player-config" id="config-p2" style="display: none;">
+                    <h3>PLAYER 2</h3>
+                    <div class="key-bind-group">
+                        <label>DIFFICULTY:</label>
+                        <select class="diff-select" data-player="2">
+                            <option value="easy">EASY</option>
+                            <option value="normal" selected>NORMAL</option>
+                            <option value="hard">HARD</option>
+                        </select>
+                    </div>
+                    <div class="key-bind-group">
+                        <label>LEFT:</label>
+                        <button class="key-bind-btn" data-player="2" data-action="left">ArrowLeft</button>
+                    </div>
+                    <div class="key-bind-group">
+                        <label>DOWN:</label>
+                        <button class="key-bind-btn" data-player="2" data-action="down">ArrowDown</button>
+                    </div>
+                    <div class="key-bind-group">
+                        <label>UP:</label>
+                        <button class="key-bind-btn" data-player="2" data-action="up">ArrowUp</button>
+                    </div>
+                    <div class="key-bind-group">
+                        <label>RIGHT:</label>
+                        <button class="key-bind-btn" data-player="2" data-action="right">ArrowRight</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="config-actions">
+                <button id="btn-back-home" class="menu-btn">BACK</button>
+                <button id="btn-start-game" class="call-to-action" style="margin-top: 0;">START GROOVE</button>
+            </div>
+            
+            <p id="listen-msg" class="hidden">Press any key...</p>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="screen-game" class="screen">
+            <div class="hud">
+                <div id="score-p1" class="score-display">P1 SCORE: <span>0</span></div>
+                <div id="combo-p1" class="combo-display"><span>0</span> COMBO</div>
+                
+                <div id="score-p2" class="score-display hidden">P2 SCORE: <span>0</span></div>
+                <div id="combo-p2" class="combo-display hidden"><span>0</span> COMBO</div>
+            </div>
+
+            <div id="play-area">
+                <!-- Player 1 Board -->
+                <div class="board" id="board-p1">
+                    <div class="receptors">
+                        <div class="receptor left" data-dir="left"><div class="arrow-shape"></div></div>
+                        <div class="receptor down" data-dir="down"><div class="arrow-shape"></div></div>
+                        <div class="receptor up" data-dir="up"><div class="arrow-shape"></div></div>
+                        <div class="receptor right" data-dir="right"><div class="arrow-shape"></div></div>
+                    </div>
+                    <div class="notes-container" id="notes-p1"></div>
+                    <div class="judgement" id="judgement-p1"></div>
+                </div>
+
+                <!-- Player 2 Board -->
+                <div class="board hidden" id="board-p2">
+                    <div class="receptors">
+                        <div class="receptor left" data-dir="left"><div class="arrow-shape"></div></div>
+                        <div class="receptor down" data-dir="down"><div class="arrow-shape"></div></div>
+                        <div class="receptor up" data-dir="up"><div class="arrow-shape"></div></div>
+                        <div class="receptor right" data-dir="right"><div class="arrow-shape"></div></div>
+                    </div>
+                    <div class="notes-container" id="notes-p2"></div>
+                    <div class="judgement" id="judgement-p2"></div>
+                </div>
+            </div>
+            
+            <div id="audio-visualizer"></div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="screen-result" class="screen">
+            <h2 class="section-title">TRACK CLEARED</h2>
+            <div id="results-container">
+                <div class="player-result" id="result-p1">
+                    <h3>PLAYER 1</h3>
+                    <p>Score: <span class="res-score">0</span></p>
+                    <p>Max Combo: <span class="res-combo">0</span></p>
+                    <div class="stats">
+                        <div class="stat stat-perfect">Perfect: <span>0</span></div>
+                        <div class="stat stat-great">Great: <span>0</span></div>
+                        <div class="stat stat-good">Good: <span>0</span></div>
+                        <div class="stat stat-miss">Miss: <span>0</span></div>
+                    </div>
+                </div>
+                
+                <div class="player-result hidden" id="result-p2">
+                    <h3>PLAYER 2</h3>
+                    <p>Score: <span class="res-score">0</span></p>
+                    <p>Max Combo: <span class="res-combo">0</span></p>
+                    <div class="stats">
+                        <div class="stat stat-perfect">Perfect: <span>0</span></div>
+                        <div class="stat stat-great">Great: <span>0</span></div>
+                        <div class="stat stat-good">Good: <span>0</span></div>
+                        <div class="stat stat-miss">Miss: <span>0</span></div>
+                    </div>
+                </div>
+            </div>
+            <button id="btn-restart" class="call-to-action">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <!-- Retro CRT Overlay Effect -->
+    <div class="crt-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
